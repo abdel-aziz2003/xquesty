@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Male candidate avatar">
+  <defs>
+    <linearGradient id="gm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="64" fill="url(#gm)"/>
+  <path d="M40 44a24 24 0 0 1 48 0v6H40z" fill="#1e3a8a"/>
+  <circle cx="64" cy="52" r="21" fill="#2563eb"/>
+  <path d="M26 114a38 38 0 0 1 76 0z" fill="#2563eb"/>
+</svg>

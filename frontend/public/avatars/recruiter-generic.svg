@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Recruiter avatar">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ede9fe"/>
+      <stop offset="1" stop-color="#ddd6fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="64" fill="url(#rg)"/>
+  <circle cx="64" cy="50" r="22" fill="#6d28d9"/>
+  <path d="M24 112a40 40 0 0 1 80 0z" fill="#6d28d9"/>
+  <rect x="84" y="78" width="26" height="20" rx="3" fill="#059669"/>
+  <path d="M92 78v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#059669" stroke-width="3"/>
+</svg>

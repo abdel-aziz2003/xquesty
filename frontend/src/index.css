@@ -1,0 +1,43 @@
+/*
+ * src/index.css
+ * =============
+ * Global stylesheet. With Tailwind v4 this file does three jobs:
+ *   1. Pull in Tailwind itself (`@import "tailwindcss"`).
+ *   2. Define our brand DESIGN TOKENS via `@theme` — each `--color-*` here
+ *      becomes a usable utility (e.g. `--color-brand` -> `bg-brand`,
+ *      `text-brand`, `border-brand`).
+ *   3. A few base rules (smooth scrolling, anchor offset for the sticky navbar).
+ */
+
+@import "tailwindcss";
+
+/* ---- XQuesty design tokens -------------------------------------------- */
+@theme {
+  --color-brand: #6d28d9;        /* violet-700  — primary brand */
+  --color-brand-dark: #5b21b6;   /* violet-800  — hover/active  */
+  --color-brand-light: #8b5cf6;  /* violet-500  — accents/gradients */
+  --color-accent: #059669;       /* emerald-600 — success/positive */
+  --color-ink: #1f2937;          /* gray-800    — body text */
+  --color-muted: #6b7280;        /* gray-500    — secondary text */
+  --color-surface: #f8f7fc;      /* very light violet — section backgrounds */
+
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---- base ------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;       /* nav links glide to sections */
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Stop the sticky navbar from covering a section heading when you jump to it. */
+section[id] {
+  scroll-margin-top: 5rem;
+}

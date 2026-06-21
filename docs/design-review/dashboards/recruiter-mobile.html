@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>XQuesty | Recruiter Pro Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-dim": "#6b0221",
+                    "surface-container-low": "#f8f1fa",
+                    "surface-bright": "#fef7fe",
+                    "primary-container": "#884bf5",
+                    "inverse-primary": "#a476ff",
+                    "secondary-dim": "#575064",
+                    "secondary-container": "#e9def8",
+                    "secondary-fixed": "#e9def8",
+                    "on-secondary": "#fef7ff",
+                    "on-secondary-container": "#564e63",
+                    "on-secondary-fixed": "#433c50",
+                    "outline-variant": "#b6b0bb",
+                    "surface": "#fef7fe",
+                    "inverse-surface": "#0f0d12",
+                    "on-secondary-fixed-variant": "#60586d",
+                    "secondary": "#635b71",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#7ff3be",
+                    "primary-dim": "#681fd4",
+                    "background": "#fef7fe",
+                    "surface-variant": "#e7e0ec",
+                    "primary-fixed-dim": "#7b3be7",
+                    "on-tertiary-fixed": "#00452e",
+                    "on-primary-fixed-variant": "#ecdfff",
+                    "on-tertiary-container": "#005a3d",
+                    "on-primary": "#fef7ff",
+                    "primary-fixed": "#884bf5",
+                    "tertiary-fixed": "#7ff3be",
+                    "on-primary-fixed": "#ffffff",
+                    "tertiary-dim": "#005f41",
+                    "error": "#a8364b",
+                    "surface-tint": "#7432e0",
+                    "on-error-container": "#6e0523",
+                    "surface-container-high": "#ede6f0",
+                    "tertiary-fixed-dim": "#71e4b1",
+                    "on-primary-container": "#ffffff",
+                    "on-tertiary": "#e6ffef",
+                    "error-container": "#f97386",
+                    "primary": "#7432e0",
+                    "inverse-on-surface": "#a09ba1",
+                    "on-surface-variant": "#625d67",
+                    "surface-container": "#f3ebf5",
+                    "secondary-fixed-dim": "#dbd0e9",
+                    "tertiary": "#006d4b",
+                    "on-error": "#fff7f7",
+                    "on-background": "#35313a",
+                    "on-surface": "#35313a",
+                    "outline": "#7e7983",
+                    "surface-dim": "#dfd7e3",
+                    "on-tertiary-fixed-variant": "#006545",
+                    "surface-container-highest": "#e7e0ec"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "display": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface mb-20 overflow-x-hidden">
+<!-- Sticky Top Bar -->
+<header class="fixed top-0 left-0 right-0 h-16 glass-card border-b border-outline-variant/30 flex items-center justify-between px-4 z-50">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</button>
+<div class="flex items-center gap-1">
+<div class="w-6 h-6 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="text-lg font-black tracking-tight text-on-surface">XQuesty</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-tertiary-fixed-dim rounded-full border-2 border-surface"></span>
+</div>
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional close-up headshot of a smiling male HR manager in his 30s wearing a clean, modern navy blazer against a minimalist office background with soft bokeh. The lighting is bright and high-key, conveying a trustworthy and professional recruitment persona in a high-end SaaS context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwj1qa3nJ58ZahjHYvgdnvwnGrCAfVWPXKmF3477LU6ar_n4EAsISQyR9GWBcMfpFfvXV6BnClkYfwRD08lZVRbl8G2YViYCmeHZ4XXk6s9NBLe-zlfVpg8b5xoP7C2u7KW-QzqDShqdeGEaivbncllHZU9rZ0XOlaAeUUPksNFnmLlEYN9SwBy5KlMdN3ihpd8eKz5QNRZWyeuW5pZV6c73rdSzsij7dKvByyUAeILzorE3xInRdDhQI4K6CNu04TNBKjb6BqNBrf"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-4 flex flex-col gap-6 max-w-md mx-auto">
+<!-- Welcome Section -->
+<section class="flex flex-col gap-4">
+<div>
+<h1 class="text-2xl font-bold text-on-surface">Welcome back, Marcus 👋</h1>
+<p class="text-on-surface-variant text-sm">You have 12 interviews scheduled for this week.</p>
+</div>
+<button class="bg-primary text-white w-full py-4 rounded-full font-semibold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">add</span>
+                Post a new job
+            </button>
+</section>
+<!-- Stats Grid (2x2) -->
+<section class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-2">
+<div class="w-8 h-8 bg-primary-container/10 text-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">work</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary-fixed-dim bg-tertiary-fixed-dim/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> 2
+                    </span>
+</div>
+<div class="text-2xl font-black text-on-surface">08</div>
+<div class="text-xs text-on-surface-variant font-medium">Active Jobs</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-2">
+<div class="w-8 h-8 bg-secondary-container/20 text-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary-fixed-dim bg-tertiary-fixed-dim/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> 24
+                    </span>
+</div>
+<div class="text-2xl font-black text-on-surface">142</div>
+<div class="text-xs text-on-surface-variant font-medium">Applicants</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-2">
+<div class="w-8 h-8 bg-tertiary-container/10 text-tertiary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary-fixed-dim bg-tertiary-fixed-dim/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> 3
+                    </span>
+</div>
+<div class="text-2xl font-black text-on-surface">12</div>
+<div class="text-xs text-on-surface-variant font-medium">Interviews</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-2">
+<div class="w-8 h-8 bg-error-container/10 text-error rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary-fixed-dim bg-tertiary-fixed-dim/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> 1
+                    </span>
+</div>
+<div class="text-2xl font-black text-on-surface">04</div>
+<div class="text-xs text-on-surface-variant font-medium">Filled Roles</div>
+</div>
+</section>
+<!-- Candidate Pipeline -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider">Candidate Pipeline</h2>
+<span class="text-primary text-xs font-semibold">View All</span>
+</div>
+<div class="flex overflow-x-auto gap-4 no-scrollbar pb-2">
+<!-- Applied Stage -->
+<div class="min-w-[180px] flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs font-bold text-on-surface-variant px-1">
+<span>Applied</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full">38</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/20 shadow-sm flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="A close-up portrait of a professional female candidate in her late 20s with a modern, creative aesthetic. She is in a bright studio environment with soft natural light, wearing a minimalist cream sweater. The mood is friendly and approachable, tailored for a high-end tech recruitment platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHQHPAKevqwtgC09_S99isOwcVg_XOqaAyXxsDXr_cg_7n84nCu0ixSAam8mSJK8gBA-cvWPMcttYuNuWLjGdpIJakY7moJPCoVdaz1vtpD4aAlFERkslr1_Dpk8j7D26AMEx3PAHuaCrSQ_yd1Z0uU14la5aqMBWI_mkkC-ayI17YsztPefVGBE9pQzJJpkrziDMOP-qxzXe-e-UIQ4J7csYc0vni0LSKGR1vl1ViZxdGCgGSVPWJRlXgPKc_LX6pXU_Kj2rq0NEo"/>
+<span class="text-xs font-semibold truncate">Sarah Jenkins</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-on-surface-variant">Product Designer</span>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">98% Match</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/20 shadow-sm flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="A portrait of a confident male tech professional with a friendly smile, glasses, and short dark hair. He is wearing a simple grey t-shirt in a clean, modern workspace with hints of lush green plants in the background. High-quality lighting, professional SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsB489VzeNsFVYh8bz6uadAgxqTM6fmqK5GWEUYvCxGqY8I1ij91CHCTWTsmUZ8f5kcNJyobpvs1l4M3lIGoPEE99WAbufIbmAjMV_6AB6E2-HDPi1PbZm-x4aQdLC5318m3XiE19a3t6afUc1BaJJQfsOVT5Wa1I4mQMolY4f9Sy_h5EAPnzOxZTBiIdAtgvTiq9IeK3jjMJS2DDZfHAFauMQI3iaGGZTPgnFp21uraPtTFRSQrTn0T71e_lG4dbOgD7nXrQpFaOW"/>
+<span class="text-xs font-semibold truncate">David Chen</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-on-surface-variant">Lead Dev</span>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">92% Match</span>
+</div>
+</div>
+</div>
+<!-- Screening Stage -->
+<div class="min-w-[180px] flex flex-col gap-3 opacity-80">
+<div class="flex items-center justify-between text-xs font-bold text-on-surface-variant px-1">
+<span>Screening</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full">14</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/20 shadow-sm flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Close up of a focused professional individual with a modern haircut and stylish round glasses, looking towards the camera with a neutral but pleasant expression. Soft, warm lighting in a minimalist home office setting. Clean, polished, high-resolution photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwj8ME6I322_EO9eeQzKNXU1cRgvlNSL4q4wWfs-6PE9B15lAblOWEIdAq7Lg26YDUUEetCAMIzqOcYBzW6t-Jf5MiWAdBlxMh-91Guyi1EUX3B6EIA4RwK3ST42AIHf4nxxJF89kv7Zci_V3dayGq-a9rGZJ7OCkp9W2BA1pGZZyTw1q1WV_JNn4o-EzLTXE2epMZNx665yOzdBulR5aFgThUjnMZOoErbFvimjYxK0yT60eaZM7Ssk7wj9pVxpzmaW-NCsGvf1PZ"/>
+<span class="text-xs font-semibold truncate">Alex Rivera</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-on-surface-variant">Marketing Lead</span>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">87% Match</span>
+</div>
+</div>
+</div>
+<!-- Interview Stage -->
+<div class="min-w-[180px] flex flex-col gap-3 opacity-80">
+<div class="flex items-center justify-between text-xs font-bold text-on-surface-variant px-1">
+<span>Interviewing</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full">9</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/20 shadow-sm flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="A professional headshot of a woman with a confident smile, wearing a structured blazer. The setting is a blurred high-end corporate lounge with floor-to-ceiling windows. The lighting is sophisticated and directional, creating a premium professional feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACCwf6ine8KBzLR7OKeVJd5YeVw4eNa7wtpyRBUWt_IiTeR0qRjQs3ZXqv3j_h7ZX6Fpjw0RT9ArPACrbLp59gGdqrFS2qCsxZr2adrDneWKQvR9BiXsUVHB2bHgIv_mOHiKgzabE95zfvd0qRVqSElXCiiGjoXuTSx0FhBs7zqRn43tRhEF28r_hQ_So9ZQE1aRSfp84k6lDmWVfVO61tQTy5t2m-54OM0otgCKkZSsu0I9kCMF1uxtWGns11oz0pO0bKlzrHrE7k"/>
+<span class="text-xs font-semibold truncate">Maya Patel</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-on-surface-variant">HR Director</span>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">95% Match</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Company Completion Card -->
+<section class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/10 shadow-sm flex items-center gap-5">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="70" stroke-width="6"></circle>
+</svg>
+<span class="absolute text-xs font-black text-on-surface">60%</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-bold text-on-surface text-sm">Complete your profile</h3>
+<p class="text-xs text-on-surface-variant mb-1">Boost visibility by 3x with a full profile.</p>
+<a class="text-xs font-bold text-primary flex items-center gap-1" href="#">
+                    Complete profile <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- Recent Applications -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider">Recent Applications</h2>
+<span class="text-primary text-xs font-semibold">View All</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- App Row 1 -->
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full" data-alt="Professional headshot of a diverse young professional with a warm smile, wearing a casual denim shirt. The background is a brightly lit, minimalist co-working space with soft wood textures and white walls. High-end, clean photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6PqfH0axjicYKhhMtHzOQl4BbzyD3g8-WvjWb5BtV5q-ceV910Avv5LV6coVKzt_ca9ouNB_0srzzG-FX421S8BQMFraQEXFzeDqnVe3VI9PJqM5qcIRx6QkUMKcidfA9I29uCWbICxpZpjpueiCl27VrfsWvlvUn3Qf3attBw57K2i8e_VdTMzAAEPRf7Dl2aKUzjiCGf3PC7bY5zSm4s-dQtbeGkH0VGqlf8D6yHcuKbShLE2aUSlUZR97iRc5hT0nfvXhd6Q-C"/>
+<div>
+<h4 class="text-xs font-bold text-on-surface">Jordan Smith</h4>
+<p class="text-[10px] text-on-surface-variant">Senior Engineer</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">New</span>
+<span class="text-[9px] text-outline">2h ago</span>
+</div>
+</div>
+<!-- App Row 2 -->
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full" data-alt="Close up portrait of a mature professional man with graying hair and a distinguished look, wearing a black turtleneck. Set in a contemporary architectural space with cool tones and industrial elements. Minimalist and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeboMFc7pLRaHg1WcExFGA32QLiqeUDhzd8wdK3A_d1Dt3FdbpwY8M4_ImxIwxN45s8KepPKV2-B0ULA880BYKnZcNnpRciPFcq_YbWInfwGoG_QONi86iH_oe3OjyT7V3XFD3ikvn_xfDz_O0aCMsHt__pEac3qYwyFlr3s6NuussXYhKpFpSjUojfOJSFliaGMFc1sxMnB5JxClh74qK2tS5h6GSDaQFUdFS_oZoTRZjLU8DecwaFCxkZ6mDik_tz3klJ3d7odNY"/>
+<div>
+<h4 class="text-xs font-bold text-on-surface">Robert Vance</h4>
+<p class="text-[10px] text-on-surface-variant">Product Manager</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-[10px] font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">Reviewing</span>
+<span class="text-[9px] text-outline">5h ago</span>
+</div>
+</div>
+<!-- App Row 3 -->
+<div class="bg-surface-container-lowest p-3 rounded-2xl border border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full" data-alt="Portrait of a creative professional woman with vibrant energy, short hair, and artistic glasses. Bright, cheerful lighting with soft pastel colors in the background. High-quality editorial style portraiture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7FXl9QNh_s-gJGSdfSYilrJ0eGwF6YtO9hnx4myEHm3A3cVcTBmSSp3Vmgah97v1RD2XsQ7QvCMXYTicx-fvw93VjhMIILMDwcZd-4lcNpLBPcFKiGvstxVhMUrpgj797HaUHeFgajVc0S_B6KKc8ZymQMzlRV845CBZ8r0eRcphy3VgRdaJPa34M7Q_st7oYpnUx63T59JJL5p4pmvNWUwBskaYWgUsln8vf8JPRcpqAC-y4cH0Q744et428kuk6El0P7jxcb8X6"/>
+<div>
+<h4 class="text-xs font-bold text-on-surface">Lila Thorne</h4>
+<p class="text-[10px] text-on-surface-variant">UI/UX Designer</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-[10px] font-bold text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-full">Shortlisted</span>
+<span class="text-[9px] text-outline">1d ago</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Tiles -->
+<section class="flex flex-col gap-3 pb-8">
+<h2 class="text-sm font-bold text-on-surface uppercase tracking-wider">Quick Actions</h2>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white p-4 rounded-2xl border border-outline-variant/20 shadow-sm flex flex-col items-center gap-2 active:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl">post_add</span>
+<span class="text-xs font-bold text-on-surface">Create Job</span>
+</div>
+<div class="bg-white p-4 rounded-2xl border border-outline-variant/20 shadow-sm flex flex-col items-center gap-2 active:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl">person_search</span>
+<span class="text-xs font-bold text-on-surface">Find Talent</span>
+</div>
+<div class="bg-white p-4 rounded-2xl border border-outline-variant/20 shadow-sm flex flex-col items-center gap-2 active:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl">apartment</span>
+<span class="text-xs font-bold text-on-surface">Company Info</span>
+</div>
+<div class="bg-white p-4 rounded-2xl border border-outline-variant/20 shadow-sm flex flex-col items-center gap-2 active:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl">analytics</span>
+<span class="text-xs font-bold text-on-surface">Reports</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Tab Bar -->
+<nav class="fixed bottom-0 left-0 right-0 h-16 glass-card border-t border-outline-variant/30 flex items-center justify-around px-4 z-50">
+<button class="flex flex-col items-center justify-center gap-0.5 text-primary">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-[24px]">work</span>
+<span class="text-[10px] font-bold">Jobs</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-[10px] font-bold">Candidates</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-[24px]">alt_route</span>
+<span class="text-[10px] font-bold">Pipeline</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+<span class="text-[10px] font-bold">Messages</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.opacity = '0.7';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.opacity = '1';
+            });
+        });
+
+        // Sticky header transparency on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.style.backgroundColor = 'rgba(254, 247, 254, 0.95)';
+                header.style.boxShadow = '0 4px 6px -1px rgb(0 0 0 / 0.05)';
+            } else {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>XQuesty | Candidate Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dfd7e3",
+                        "error-container": "#f97386",
+                        "primary": "#7432e0",
+                        "surface-container-highest": "#e7e0ec",
+                        "primary-fixed": "#884bf5",
+                        "on-tertiary": "#e6ffef",
+                        "background": "#fef7fe",
+                        "on-secondary-container": "#564e63",
+                        "on-error-container": "#6e0523",
+                        "on-primary-fixed-variant": "#ecdfff",
+                        "secondary-container": "#e9def8",
+                        "error-dim": "#6b0221",
+                        "tertiary-dim": "#005f41",
+                        "surface-container-high": "#ede6f0",
+                        "on-tertiary-fixed": "#00452e",
+                        "on-secondary-fixed-variant": "#60586d",
+                        "surface-tint": "#7432e0",
+                        "on-tertiary-container": "#005a3d",
+                        "on-primary-fixed": "#ffffff",
+                        "surface-container-low": "#f8f1fa",
+                        "on-tertiary-fixed-variant": "#006545",
+                        "on-secondary-fixed": "#433c50",
+                        "on-primary": "#fef7ff",
+                        "inverse-surface": "#0f0d12",
+                        "tertiary-fixed-dim": "#71e4b1",
+                        "surface-container": "#f3ebf5",
+                        "inverse-on-surface": "#a09ba1",
+                        "primary-fixed-dim": "#7b3be7",
+                        "on-surface": "#35313a",
+                        "tertiary-fixed": "#7ff3be",
+                        "surface": "#fef7fe",
+                        "secondary-dim": "#575064",
+                        "surface-variant": "#e7e0ec",
+                        "on-surface-variant": "#625d67",
+                        "outline": "#7e7983",
+                        "primary-dim": "#681fd4",
+                        "tertiary": "#006d4b",
+                        "tertiary-container": "#7ff3be",
+                        "on-error": "#fff7f7",
+                        "error": "#a8364b",
+                        "on-background": "#35313a",
+                        "surface-bright": "#fef7fe",
+                        "secondary": "#635b71",
+                        "secondary-fixed": "#e9def8",
+                        "on-secondary": "#fef7ff",
+                        "secondary-fixed-dim": "#dbd0e9",
+                        "primary-container": "#884bf5",
+                        "outline-variant": "#b6b0bb",
+                        "on-primary-container": "#ffffff",
+                        "inverse-primary": "#a476ff",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "12px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 shadow-sm bg-surface flex items-center justify-between px-4 h-16">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</button>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-primary font-black text-xl tracking-tight font-headline">XQuesty</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A professional close-up headshot of a young woman with a friendly expression, set against a soft, blurred studio background. The lighting is warm and cinematic, highlighting her features with a professional glow that fits a high-end SaaS platform aesthetic. She has dark hair and is wearing a smart-casual violet blazer that aligns with the brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP7Pvp4nokLQ9LPk18MIWAWSUgnXbPgqU2-0EEHiSc-BSebQd4w8vnu3K8o-qy7D74NAm1a2BsJRWyOO_b-0FMnaG_yePwqt1mdv6vcoC-X1zK5h7saA2jDKI0nQgKQWX1BTAOgZlTDqYMcl-EgYnh6jWF6kwTXwTPz0-7CBojJ-Eq0jocl8Xw0rttFAH4ha53C0JlZeNdUu1Q5GOdC0FXRiXEml8UfpQQOZvr8ahgyt9yYmQ2fVBaP0H0XIkKAHGrUyAv2oLNz4Aq"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-4 max-w-md mx-auto">
+<!-- Welcome Section -->
+<section class="mb-8">
+<h1 class="text-2xl font-bold tracking-tight text-on-surface mb-1">Welcome back, Amelia 👋</h1>
+<p class="text-on-surface-variant text-sm mb-6">Your applications are performing 15% better this week.</p>
+<button class="w-full py-4 bg-primary text-on-primary font-semibold rounded-full shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+                Complete your profile
+            </button>
+</section>
+<!-- Stats Grid (2x2) -->
+<section class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">assignment</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-container/30 px-1.5 py-0.5 rounded-md flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'wght' 700;">trending_up</span>+2
+                    </span>
+</div>
+<p class="text-on-surface-variant text-xs font-medium uppercase tracking-wider">Applications</p>
+<h3 class="text-2xl font-bold text-on-surface">12</h3>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-lg">visibility</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-container/30 px-1.5 py-0.5 rounded-md flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'wght' 700;">trending_up</span>+3
+                    </span>
+</div>
+<p class="text-on-surface-variant text-xs font-medium uppercase tracking-wider">In Review</p>
+<h3 class="text-2xl font-bold text-on-surface">5</h3>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-3">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg">calendar_today</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-high px-1.5 py-0.5 rounded-md">Stable</span>
+</div>
+<p class="text-on-surface-variant text-xs font-medium uppercase tracking-wider">Interviews</p>
+<h3 class="text-2xl font-bold text-on-surface">3</h3>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-3">
+<div class="w-8 h-8 rounded-lg bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-lg">verified_user</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-container/30 px-1.5 py-0.5 rounded-md flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'wght' 700;">trending_up</span>+1
+                    </span>
+</div>
+<p class="text-on-surface-variant text-xs font-medium uppercase tracking-wider">Offers</p>
+<h3 class="text-2xl font-bold text-on-surface">1</h3>
+</div>
+</section>
+<!-- Profile Completion Card -->
+<section class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-outline-variant/10 mb-8 relative overflow-hidden">
+<div class="absolute -top-4 -right-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
+<div class="flex items-center gap-6">
+<!-- Circular Progress Ring -->
+<div class="relative w-20 h-20 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-high" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary stroke-round transition-all duration-1000" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-dasharray="213.6" stroke-dashoffset="53.4" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-sm font-bold text-primary">75%</span>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface text-base mb-2">Profile strength</h4>
+<ul class="space-y-1.5 mb-3">
+<li class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Contact details
+                        </li>
+<li class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Experience added
+                        </li>
+<li class="flex items-center gap-2 text-xs text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined text-outline-variant text-sm">radio_button_unchecked</span>
+                            Upload portfolio
+                        </li>
+</ul>
+<a class="text-primary text-xs font-bold flex items-center gap-1 group" href="#">
+                        Finish setup <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Recommended Jobs -->
+<section class="mb-8">
+<div class="flex justify-between items-end mb-4">
+<h3 class="text-lg font-bold text-on-surface">Recommended for you</h3>
+<a class="text-primary text-xs font-semibold" href="#">View all</a>
+</div>
+<div class="space-y-3">
+<!-- Job 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center border border-outline-variant/20 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="A minimalist logo for a tech company called Stripe, featuring a clean white background and the iconic violet 'S' in a sleek, modern sans-serif font. The image has high clarity and professional framing, fitting the aesthetic of a premium SaaS job board." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsaSWz2lVwt9eXzt9XvUS-5shMRTw9YRK_YtMSqJ_-3SXIWLIiOpU_ym3AqVnjrnKd-rLPUyT2V6RNWT8Cns6-d35Aovw7fBhcuXjKrE98IaXK_2YL4gbqh-6u1yUkBBfq8kqYNE8_RMTnDnXZ9qQQZnVDMmBqqgCGPTBkMMYC02DKbdyIbLqLrTHx1_ov4YOpfscEhD0znVhy3WdItpI6LO5j-LhT3pqvw_-8o8IUJpqQ48_aK8wl2p6vhynxEu6ZI2VmEPN8c-ti')"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface text-sm">Senior Product Designer</h4>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">92% match</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Stripe • Remote</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">$140k - $180k</span>
+<button class="bg-primary text-on-primary text-xs font-bold px-5 py-2 rounded-full active:scale-95 transition-transform">Apply</button>
+</div>
+</div>
+<!-- Job 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center border border-outline-variant/20 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="A modern architectural-style logo for a company named Designly, focusing on geometric symmetry and professional design. The logo is set against a clean, neutral background with soft shadows, using a deep ink and emerald green color palette to convey trust and creative excellence in the UX design field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQarNVgiMOkYPX-tUclbpOO1AiFtHuN3HlaXiGnhc9f2tZBWYKSBgF_FIjzkgDSVl_6LDd6w2orx4cgx6NyJLngeWoq7cgkx38RaYB6Wy2mKK4dvAZLPrvEE_ySqrJNRWGqICuSOepb59WMgaWJ41Z1xt95TQdp206N69H3SlVwi28z7R-W4zvSmyS1qfraDYnT3MaRYGxWzvKQr8v8bab_prO1_PC4YqAmrSZnFyi9zEEs7L_8Qv6DSE1iDK__WU0RkkYTsN7MK2i')"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface text-sm">UX Architect</h4>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">88% match</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Designly • San Francisco</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">$160k - $210k</span>
+<button class="bg-primary text-on-primary text-xs font-bold px-5 py-2 rounded-full active:scale-95 transition-transform">Apply</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="mb-8">
+<h3 class="text-lg font-bold text-on-surface mb-4">Recent Activity</h3>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 p-4">
+<div class="space-y-6 relative">
+<!-- Timeline Line -->
+<div class="absolute left-[11px] top-2 bottom-2 w-0.5 bg-surface-container-high"></div>
+<!-- Item 1 -->
+<div class="flex gap-4 relative">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-on-primary text-[10px]" style="font-variation-settings: 'FILL' 1;">visibility</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-sm font-semibold text-on-surface">Application viewed</p>
+<span class="text-[10px] text-on-surface-variant">2h ago</span>
+</div>
+<p class="text-xs text-on-surface-variant">Stripe viewed your Senior Designer application.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 relative">
+<div class="w-6 h-6 rounded-full bg-tertiary flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-on-tertiary text-[10px]" style="font-variation-settings: 'FILL' 1;">event</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-sm font-semibold text-on-surface">Interview scheduled</p>
+<span class="text-[10px] text-on-surface-variant">Yesterday</span>
+</div>
+<p class="text-xs text-on-surface-variant">Wealthfront invited you for a screen call.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-4 relative">
+<div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-on-secondary text-[10px]" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-sm font-semibold text-on-surface">Profile viewed</p>
+<span class="text-[10px] text-on-surface-variant">2d ago</span>
+</div>
+<p class="text-xs text-on-surface-variant">5 recruiters viewed your profile today.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid (2x2) -->
+<section class="mb-8">
+<h3 class="text-lg font-bold text-on-surface mb-4">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-outline-variant/10 flex flex-col items-center justify-center gap-3 active:scale-95 transition-transform hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Upload CV</span>
+</button>
+<button class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-outline-variant/10 flex flex-col items-center justify-center gap-3 active:scale-95 transition-transform hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">edit_square</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Edit Profile</span>
+</button>
+<button class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-outline-variant/10 flex flex-col items-center justify-center gap-3 active:scale-95 transition-transform hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">search</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Browse Jobs</span>
+</button>
+<button class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-outline-variant/10 flex flex-col items-center justify-center gap-3 active:scale-95 transition-transform hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">auto_awesome</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">Update Skills</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-3 px-2 bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] border-t border-outline-variant/10 z-50 rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-4 py-1.5 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label font-medium text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label font-medium text-[10px]">Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-label font-medium text-[10px]">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 relative" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label font-medium text-[10px]">Chat</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label font-medium text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple scroll interaction for the header shadow
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-sm');
+            } else {
+                header.classList.add('shadow-sm');
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Micro-interaction for cards
+        document.querySelectorAll('.active\\:scale-95').forEach(button => {
+            button.addEventListener('touchstart', () => button.classList.add('scale-95'));
+            button.addEventListener('touchend', () => button.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

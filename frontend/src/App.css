@@ -1,0 +1,51 @@
+/*
+ * src/App.css
+ * ===========
+ * Styles for the Home page (Sprint 0).
+ * Kept minimal on purpose — a real design system arrives later.
+ */
+
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 100%);
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.home h1 {
+  font-size: 64px;
+  margin: 0;
+  color: #6d28d9;
+  letter-spacing: -2px;
+}
+
+.tagline {
+  font-size: 20px;
+  color: #6b7280;
+}
+
+.running {
+  font-size: 22px;
+  font-weight: 600;
+  color: #059669;
+  margin-top: 12px;
+}
+
+.backend {
+  font-size: 18px;
+  color: #374151;
+}
+
+.foot {
+  margin-top: 32px;
+  font-size: 14px;
+  color: #9ca3af;
+}

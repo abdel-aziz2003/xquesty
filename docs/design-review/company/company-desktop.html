@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>XQuesty | Company Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#e9def8",
+                    "on-secondary": "#fef7ff",
+                    "on-tertiary-fixed-variant": "#006545",
+                    "outline-variant": "#b6b0bb",
+                    "on-tertiary": "#e6ffef",
+                    "tertiary-dim": "#005f41",
+                    "on-tertiary-fixed": "#00452e",
+                    "on-error-container": "#6e0523",
+                    "on-background": "#35313a",
+                    "on-secondary-container": "#564e63",
+                    "inverse-primary": "#a476ff",
+                    "secondary": "#635b71",
+                    "on-secondary-fixed": "#433c50",
+                    "on-error": "#fff7f7",
+                    "tertiary-fixed": "#7ff3be",
+                    "tertiary-fixed-dim": "#71e4b1",
+                    "tertiary-container": "#7ff3be",
+                    "primary-dim": "#681fd4",
+                    "on-surface": "#35313a",
+                    "surface-container-low": "#f8f1fa",
+                    "tertiary": "#006d4b",
+                    "inverse-on-surface": "#a09ba1",
+                    "on-primary": "#fef7ff",
+                    "surface-container-high": "#ede6f0",
+                    "error": "#a8364b",
+                    "surface-tint": "#7432e0",
+                    "background": "#fef7fe",
+                    "surface": "#fef7fe",
+                    "secondary-fixed-dim": "#dbd0e9",
+                    "primary-container": "#884bf5",
+                    "on-primary-container": "#ffffff",
+                    "on-primary-fixed": "#ffffff",
+                    "on-tertiary-container": "#005a3d",
+                    "primary-fixed": "#884bf5",
+                    "primary": "#7432e0",
+                    "error-container": "#f97386",
+                    "on-surface-variant": "#625d67",
+                    "on-secondary-fixed-variant": "#60586d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fef7fe",
+                    "surface-container-highest": "#e7e0ec",
+                    "surface-variant": "#e7e0ec",
+                    "secondary-fixed": "#e9def8",
+                    "surface-dim": "#dfd7e3",
+                    "surface-container": "#f3ebf5",
+                    "secondary-dim": "#575064",
+                    "on-primary-fixed-variant": "#ecdfff",
+                    "error-dim": "#6b0221",
+                    "primary-fixed-dim": "#7b3be7",
+                    "inverse-surface": "#0f0d12",
+                    "outline": "#7e7983"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "12px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "display": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fef7fe; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .progress-ring__circle { transition: stroke-dashoffset 0.35s; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar (Authority: JSON & Branding) -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-sm flex flex-col py-6 px-4 z-40 border-r border-outline-variant/30">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-2xl font-black tracking-tight text-primary">XQuesty</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Recruiter Portal</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-primary-container/10 hover:text-primary transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-primary-container/10 hover:text-primary transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">work</span> Job Postings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-primary-container/10 hover:text-primary transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">group</span> Candidates
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-primary-container/10 hover:text-primary transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">alt_route</span> Pipeline
+            </a>
+<!-- Active State: Company -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-primary font-bold border-r-4 border-primary bg-primary-container/5" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">business</span> Company
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-primary-container/10 hover:text-primary transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">mail</span> Messages
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-primary-container/10 hover:text-primary transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</nav>
+<div class="mt-auto pt-6 space-y-4">
+<button class="w-full bg-primary text-on-primary font-bold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-dim transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span> + Post a Job
+            </button>
+<div class="p-3 bg-surface-container rounded-2xl flex items-center gap-3 border border-outline-variant/20">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of Marcus Reed, a middle-aged recruiter with a friendly smile, wearing a modern navy blue blazer. He is positioned in a clean, brightly lit corporate office with soft, out-of-focus plants in the background. The lighting is natural and high-key, reflecting a modern light-mode interface aesthetic with soft violet and emerald undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw9bITsTEEyA7omoXqvOKaHw3V0w3nZ0s83dHYJDNe2Axi3sej4RcoRgZyRxFMvZ0zZxBmrSSnzuT9sW7YBp2dQ5urndYjuaqjMvTx4wcgmItTXb67J_HobrjLJBx49xoSr3Uz-Mff2lE9C_swG3PnVbYfbu-E6XWt449zLl85fQUEd0yFAfggFBZxkU75_sAmBDJeMHCnfPeGP7--5H2xDugDnm3CT2flYnUHlf9V9vEkchdt_uKCTDWy5-uTbzRUt2RbMtfabwry"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold text-on-surface truncate">Marcus Reed</p>
+<p class="text-xs text-on-surface-variant truncate">Lead Recruiter</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface-bright/80 backdrop-blur-md z-30 flex justify-between items-center px-8 border-b border-outline-variant/30">
+<h2 class="text-xl font-bold text-on-surface">Company Profile</h2>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary rounded-full border-2 border-surface-bright"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<img class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/10" data-alt="A circular profile avatar for a tech professional, showing a stylishly dressed individual in a bright, modern studio. The color palette features soft purples and emerald greens in the background, creating a cohesive enterprise SaaS appearance. The lighting is crisp and clear, highlighting a minimalist and professional persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPJsKrxurbwoPx9Mtndu5kbSJD12WMiqfXYu6EFoaI5mlnEOFY1kvGMKAk0xc6K4YR4hv0xgAhX54QCTo90Zgep6LWHDVZofTX0WyscrpVPKMxBpFr1rX7VIt-QR6s-2oHSR8GjgzPjPC2BYedZ91wIqn6-7ahu4enw3YXXgqgaASnFzkzMK29lZmlhJRmC_Q3yPqG4JZyuTtienVFYaXKfm0SZfmvEyV0xiTPMnj38p7rmzEAryW_5sqvDGFyRYk7828GBX57AYz8"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="pt-24 pb-12 px-8 max-w-6xl mx-auto space-y-6">
+<!-- Company Header Card -->
+<section class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 rounded-2xl bg-surface-container flex items-center justify-center border border-outline-variant/20 overflow-hidden shrink-0">
+<img class="w-16 h-16 object-contain" data-alt="A minimalist tech company logo for Acme Corp, featuring a stylized geometric 'A' in vibrant violet against a clean white background. The design is sleek, modern, and high-contrast, fitting for a premium software firm. The aesthetic is professional and enterprise-ready, with soft shadows and sharp vector lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_YdTKoS8-KMkrsAncRkkyF0roj_My0pwBixIpxnsOVTqqvEw3EtlVppqVET_DupHkazRYNuz_UydY5SLhzfXZp4sUwy-Lkwo-M_bM4-NieKp_OWdPLOg2C7gtjKouuKmNDdQBgdaVk6M7VVN-XpzOy_nDoI4zNxXU7U2O7gd9OA4xuq3pC8bjwPUuanWJuRRJmDJwZCvVOARhFZMNkT4jxeIwip79NjmsCzP7E1_sNIZH3hn-1c2uSfzl_0H0H8AmhzKoqvmjz8Dy"/>
+</div>
+<div class="space-y-1">
+<h1 class="text-3xl font-black text-on-surface tracking-tight">Acme Corp</h1>
+<p class="text-on-surface-variant font-medium">Technology · Software</p>
+<div class="flex flex-wrap gap-3 pt-2">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-full text-xs text-on-surface-variant border border-outline-variant/10">
+<span class="material-symbols-outlined text-[16px]">public</span> acme.com
+                            </div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-full text-xs text-on-surface-variant border border-outline-variant/10">
+<span class="material-symbols-outlined text-[16px]">location_on</span> San Francisco, CA
+                            </div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-full text-xs text-on-surface-variant border border-outline-variant/10">
+<span class="material-symbols-outlined text-[16px]">groups</span> 201-500 employees
+                            </div>
+</div>
+</div>
+</div>
+<button class="px-6 py-2.5 bg-primary text-on-primary font-bold rounded-xl flex items-center gap-2 hover:bg-primary-dim transition-all shadow-md shadow-primary/10">
+<span class="material-symbols-outlined text-[20px]">edit</span> Edit company
+                </button>
+</section>
+<!-- Columns Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column (Wider) -->
+<div class="lg:col-span-2 space-y-6">
+<!-- About Company -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm border border-outline-variant/20">
+<h3 class="text-xl font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span> About Company
+                        </h3>
+<div class="space-y-4 text-on-surface-variant leading-relaxed">
+<p>Acme Corp is a leading software innovation hub specializing in cloud-native infrastructure and AI-driven analytics. Founded in 2012, we have consistently pushed the boundaries of what's possible in enterprise scalability and user experience design.</p>
+<p>Our mission is to empower developers and businesses worldwide by providing the most robust, intuitive, and secure toolsets for building the next generation of digital products. We pride ourselves on a culture of radical transparency, extreme ownership, and continuous learning.</p>
+<p>With a diverse team of engineers, designers, and strategists spanning three continents, we are solving complex global challenges one line of code at a time. We are committed to sustainability, diversity, and excellence in everything we do.</p>
+</div>
+</div>
+<!-- Social Links -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm border border-outline-variant/20">
+<h3 class="text-xl font-bold text-on-surface mb-6">Social Links</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<a class="flex items-center justify-between p-4 rounded-xl border border-outline-variant/20 hover:border-primary/40 hover:bg-primary-container/5 transition-all group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">link</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">LinkedIn</p>
+<p class="text-xs text-on-surface-variant">linkedin.com/company/acmecorp</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-4 rounded-xl border border-outline-variant/20 hover:border-primary/40 hover:bg-primary-container/5 transition-all group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">Official Website</p>
+<p class="text-xs text-on-surface-variant">www.acme.com</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Right Column (Narrower) -->
+<div class="space-y-6">
+<!-- Profile Completion -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/20">
+<h3 class="text-lg font-bold text-on-surface mb-6">Profile Completion</h3>
+<div class="flex flex-col items-center mb-8">
+<div class="relative w-32 h-32">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle class="text-surface-container stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="text-primary stroke-current progress-ring__circle" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="50.24" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black text-on-surface">80%</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Complete</span>
+</div>
+</div>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+<span class="text-sm text-on-surface font-medium">Add company logo</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+<span class="text-sm text-on-surface font-medium">Add company description</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+<span class="text-sm text-on-surface font-medium">Link official website</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+<span class="text-sm text-on-surface font-medium">Specify company size</span>
+</li>
+<li class="flex items-center gap-3 opacity-50">
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center"></div>
+<span class="text-sm text-on-surface-variant font-medium">Link LinkedIn profile</span>
+</li>
+</ul>
+</div>
+<!-- Quick Actions -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/20">
+<h3 class="text-lg font-bold text-on-surface mb-4">Quick Actions</h3>
+<div class="space-y-3">
+<button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-primary/5 text-on-surface-variant hover:text-primary transition-all border border-transparent hover:border-primary/20 group">
+<div class="w-10 h-10 rounded-lg bg-surface-container group-hover:bg-primary/10 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<span class="font-bold text-sm">Edit Company</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-primary/5 text-on-surface-variant hover:text-primary transition-all border border-transparent hover:border-primary/20 group">
+<div class="w-10 h-10 rounded-lg bg-surface-container group-hover:bg-primary/10 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">post_add</span>
+</div>
+<span class="font-bold text-sm">Post a Job</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-primary/5 text-on-surface-variant hover:text-primary transition-all border border-transparent hover:border-primary/20 group">
+<div class="w-10 h-10 rounded-lg bg-surface-container group-hover:bg-primary/10 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">person_search</span>
+</div>
+<span class="font-bold text-sm">View Candidates</span>
+</button>
+</div>
+</div>
+<!-- Visual Accent (Animated Atmospheric Effect) -->
+<div class="relative overflow-hidden rounded-2xl h-48 bg-primary/90 flex items-center justify-center p-6 text-center text-white">
+<div class="absolute inset-0 bg-gradient-to-br from-primary via-primary-dim to-secondary opacity-50"></div>
+<div class="relative z-10">
+<h4 class="text-lg font-black mb-2">Need premium talent?</h4>
+<p class="text-xs text-on-primary/80 mb-4 px-4">Upgrade to XQuesty Pro to unlock AI-assisted matching for your top roles.</p>
+<button class="px-5 py-2 bg-white text-primary font-bold rounded-full text-xs shadow-xl shadow-black/10 hover:scale-105 transition-transform">
+                                Explore Pro Plan
+                            </button>
+</div>
+<!-- Abstract pattern simulation -->
+<div class="absolute -bottom-4 -right-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute -top-4 -left-4 w-24 h-24 bg-tertiary/20 rounded-full blur-2xl"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions and subtle hover enhancements
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => el.style.transform = 'scale(0.98)');
+            el.addEventListener('mouseup', () => el.style.transform = 'scale(1)');
+            el.addEventListener('mouseleave', () => el.style.transform = 'scale(1)');
+        });
+
+        // Simulating some dynamic behavior for the search bar
+        const searchBar = document.querySelector('input[type="text"]');
+        searchBar.addEventListener('focus', () => {
+            searchBar.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchBar.addEventListener('blur', () => {
+            searchBar.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

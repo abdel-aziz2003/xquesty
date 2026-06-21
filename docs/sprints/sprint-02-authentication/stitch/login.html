@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | XQuesty AI Recruiting</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#b6b0bb",
+                    "on-primary-container": "#ffffff",
+                    "inverse-surface": "#0f0d12",
+                    "on-background": "#35313a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#6e0523",
+                    "on-error": "#fff7f7",
+                    "surface-tint": "#7432e0",
+                    "error-container": "#f97386",
+                    "tertiary-container": "#7ff3be",
+                    "secondary-fixed-dim": "#dbd0e9",
+                    "error": "#a8364b",
+                    "secondary": "#635b71",
+                    "outline": "#7e7983",
+                    "on-tertiary-fixed": "#00452e",
+                    "surface-container": "#f3ebf5",
+                    "on-primary": "#fef7ff",
+                    "tertiary-fixed": "#7ff3be",
+                    "secondary-dim": "#575064",
+                    "on-surface": "#35313a",
+                    "primary-dim": "#681fd4",
+                    "surface-bright": "#fef7fe",
+                    "on-primary-fixed": "#ffffff",
+                    "primary-fixed-dim": "#7b3be7",
+                    "on-primary-fixed-variant": "#ecdfff",
+                    "surface-dim": "#dfd7e3",
+                    "on-tertiary": "#e6ffef",
+                    "on-secondary-container": "#564e63",
+                    "primary": "#6d28d9", // Using brand violet as primary
+                    "tertiary": "#006d4b",
+                    "surface-container-low": "#f8f1fa",
+                    "surface-container-high": "#ede6f0",
+                    "primary-container": "#884bf5",
+                    "surface-container-highest": "#e7e0ec",
+                    "inverse-primary": "#a476ff",
+                    "on-tertiary-container": "#005a3d",
+                    "secondary-container": "#e9def8",
+                    "on-secondary-fixed": "#433c50",
+                    "background": "#fef7fe",
+                    "on-tertiary-fixed-variant": "#006545",
+                    "on-surface-variant": "#625d67",
+                    "error-dim": "#6b0221",
+                    "secondary-fixed": "#e9def8",
+                    "surface-variant": "#e7e0ec",
+                    "inverse-on-surface": "#a09ba1",
+                    "tertiary-fixed-dim": "#71e4b1",
+                    "tertiary-dim": "#005f41",
+                    "on-secondary-fixed-variant": "#60586d",
+                    "on-secondary": "#fef7ff",
+                    "surface": "#fef7fe",
+                    "primary-fixed": "#884bf5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "12px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "display": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .login-card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        /* Custom subtle violet background */
+        .bg-login-gradient {
+            background-color: #f5f3ff;
+        }
+    </style>
+</head>
+<body class="bg-login-gradient text-on-surface flex flex-col min-h-screen">
+<!-- Main Content Area: Centered Login Card -->
+<main class="flex-grow flex items-center justify-center px-4 py-12">
+<div class="w-full max-w-md bg-white rounded-2xl border border-outline-variant/30 p-10 md:p-12 login-card-shadow transition-all duration-300 hover:shadow-xl">
+<!-- Brand Logo Section -->
+<div class="flex justify-center mb-8">
+<img alt="XQuesty Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLvBLLtl9Ow3j2ddySUJG9r6zOYAfF7-z154sYadnlyjUTwNeg1L6J9tiPblhf8XTlaevFnxBsyfFff-M_fcT_IO6Pginw1Ngp7GmrQyxl2DIEneiiES6BzsbdI3t_r4exj6bitAE2ulDNsBTHx4z07hYCLLZYQY-kgZaZ0G1vJkwXuhnn_tq_H5TxlXZQk8pOZoao-v_G5nDnfdCz6I3wRKlZhAIK3Qr2QNoB18ub33OXDy2mTdxzLMzUIT"/>
+</div>
+<!-- Header Text -->
+<div class="text-center mb-8">
+<h1 class="font-headline text-3xl font-bold text-on-surface tracking-tight mb-2">Welcome back</h1>
+<p class="font-body text-on-surface-variant">Log in to your account</p>
+</div>
+<!-- Login Form -->
+<form action="#" class="space-y-5" method="POST">
+<!-- Email Input -->
+<div class="space-y-2">
+<label class="block font-label text-sm font-semibold text-on-surface-variant ml-1" for="email">Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-xl">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant/50 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-outline-variant/70" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="block font-label text-sm font-semibold text-on-surface-variant" for="password">Password</label>
+<a class="text-xs font-semibold text-primary hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-xl">lock</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant/50 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-outline-variant/70" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me (Bonus UX Enhancement) -->
+<div class="flex items-center px-1">
+<input class="w-4 h-4 text-primary bg-surface-container-low border-outline-variant rounded focus:ring-primary" id="remember" type="checkbox"/>
+<label class="ml-2 text-sm text-on-surface-variant" for="remember">Remember for 30 days</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-dim active:scale-[0.98] transition-all duration-150 mt-4 flex items-center justify-center gap-2" type="submit">
+                    Log in
+                    <span class="material-symbols-outlined text-lg">login</span>
+</button>
+</form>
+<!-- Social Login Divider -->
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-3 bg-white text-on-surface-variant font-medium">Or continue with</span>
+</div>
+</div>
+<!-- Social Buttons -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center py-2.5 px-4 border border-outline-variant/50 rounded-xl hover:bg-surface-container transition-colors gap-2 text-sm font-medium text-on-surface">
+<img alt="Google Logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzllFSRcMFh54QGEsS2k1I-NjL4ltERn8VovcDeP8bTPwLWTnwljLxuUlcx9xB9vNzm5yiSW3htUc8ZjHt7qo6uWBBesuSlqTcBCWW4iohlZ_BGD0EznaDS0L7UZRqMBdWVUXQXdgIKpo51Hgu2KaJ2N5CLjE5NwAIsiR95y-_pw42cOo5RGtQELdb6SgTCWx2ni-ShCwQ2G8m8P7mI5gQApxYROLDTUdeZQz30W6BCLy84GEZ5NN6BHc20GJRf5G8yDzxLASAzEFh"/>
+                    Google
+                </button>
+<button class="flex items-center justify-center py-2.5 px-4 border border-outline-variant/50 rounded-xl hover:bg-surface-container transition-colors gap-2 text-sm font-medium text-on-surface">
+<span class="material-symbols-outlined text-xl">work</span>
+                    SSO
+                </button>
+</div>
+<!-- Footer Link -->
+<div class="mt-10 text-center">
+<p class="font-body text-sm text-on-surface-variant">
+                    New to XQuesty? <a class="text-primary font-semibold hover:underline decoration-2 underline-offset-4" href="#">Create an account</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer Component from Predicted List -->
+<!-- JSON Authority: "name": "Footer", "copyright_text": "© 2024 XQuesty AI Recruiting...", "style_separation_logic": "border-t border-outline-variant" -->
+<footer class="w-full bg-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-6 max-w-7xl mx-auto">
+<!-- Brand Column -->
+<div class="mb-4 md:mb-0">
+<span class="text-lg font-black text-on-surface-variant dark:text-outline-variant tracking-tight">XQuesty</span>
+</div>
+<!-- Copyright -->
+<div class="text-on-surface-variant dark:text-outline-variant text-[12px] font-body mb-4 md:mb-0">
+                © 2024 XQuesty AI Recruiting. All rights reserved.
+            </div>
+<!-- Links Column -->
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-on-surface transition-all text-[12px] font-body opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-on-surface transition-all text-[12px] font-body opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-on-surface transition-all text-[12px] font-body opacity-80 hover:opacity-100" href="#">Contact Support</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-on-surface transition-all text-[12px] font-body opacity-80 hover:opacity-100" href="#">Security</a>
+</div>
+</div>
+</footer>
+<!-- Interactive script for input focus and button states -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement.querySelector('.material-symbols-outlined').style.color = '#6d28d9';
+                });
+                input.addEventListener('blur', () => {
+                    input.parentElement.querySelector('.material-symbols-outlined').style.color = '';
+                });
+            });
+
+            // Password visibility toggle
+            const togglePassword = document.querySelector('button[type="button"]');
+            const passwordInput = document.getElementById('password');
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('click', () => {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    togglePassword.innerHTML = `<span class="material-symbols-outlined text-xl">${type === 'password' ? 'visibility' : 'visibility_off'}</span>`;
+                });
+            }
+        });
+    </script>
+</body></html>

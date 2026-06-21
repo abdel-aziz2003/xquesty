@@ -1,0 +1,27 @@
+# ============================================================
+# XQuesty Backend — Python dependencies (Sprint 0 foundation)
+# ------------------------------------------------------------
+# After installing, we LOCK exact versions with:
+#     pip freeze > requirements.lock.txt
+# This file stays human-readable; the lock file guarantees
+# reproducible installs.
+# ============================================================
+
+# --- Web framework ---
+fastapi>=0.115,<1.0          # The API framework
+uvicorn[standard]>=0.30      # ASGI server that runs FastAPI
+
+# --- Database / ORM ---
+SQLAlchemy>=2.0,<3.0         # ORM: Python classes <-> SQL tables
+alembic>=1.13               # Database migrations (schema versioning)
+psycopg2-binary>=2.9        # PostgreSQL driver (talks to Supabase)
+
+# --- Configuration / Validation ---
+pydantic>=2.7               # Data validation (API request/response shapes)
+pydantic-settings>=2.3      # Loads .env into typed Settings
+
+# --- Authentication (Sprint 2) ---
+python-jose[cryptography]>=3.3   # encode/decode JWT access & refresh tokens
+bcrypt>=4.1                      # password hashing (used directly; passlib is unmaintained and breaks on bcrypt 5)
+python-multipart>=0.0.9          # parse OAuth2 login form data
+email-validator>=2.0             # validates Pydantic EmailStr

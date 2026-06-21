@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Log in to XQuesty</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#71e4b1",
+                        "on-error-container": "#6e0523",
+                        "primary": "#7432e0",
+                        "surface": "#fef7fe",
+                        "on-tertiary-container": "#005a3d",
+                        "on-primary": "#fef7ff",
+                        "tertiary": "#006d4b",
+                        "outline-variant": "#b6b0bb",
+                        "on-secondary-fixed-variant": "#60586d",
+                        "surface-container-high": "#ede6f0",
+                        "surface-container": "#f3ebf5",
+                        "error-dim": "#6b0221",
+                        "on-tertiary-fixed": "#00452e",
+                        "on-primary-fixed-variant": "#ecdfff",
+                        "surface-bright": "#fef7fe",
+                        "on-tertiary-fixed-variant": "#006545",
+                        "on-primary-container": "#ffffff",
+                        "primary-fixed": "#884bf5",
+                        "on-surface-variant": "#625d67",
+                        "surface-dim": "#dfd7e3",
+                        "outline": "#7e7983",
+                        "on-secondary-fixed": "#433c50",
+                        "on-secondary-container": "#564e63",
+                        "secondary-dim": "#575064",
+                        "on-primary-fixed": "#ffffff",
+                        "error": "#a8364b",
+                        "secondary-fixed-dim": "#dbd0e9",
+                        "primary-container": "#884bf5",
+                        "tertiary-fixed": "#7ff3be",
+                        "on-tertiary": "#e6ffef",
+                        "on-secondary": "#fef7ff",
+                        "inverse-surface": "#0f0d12",
+                        "on-background": "#35313a",
+                        "primary-dim": "#681fd4",
+                        "surface-variant": "#e7e0ec",
+                        "surface-container-low": "#f8f1fa",
+                        "on-error": "#fff7f7",
+                        "secondary-fixed": "#e9def8",
+                        "surface-tint": "#7432e0",
+                        "error-container": "#f97386",
+                        "surface-container-highest": "#e7e0ec",
+                        "inverse-on-surface": "#a09ba1",
+                        "tertiary-container": "#7ff3be",
+                        "primary-fixed-dim": "#7b3be7",
+                        "inverse-primary": "#a476ff",
+                        "background": "#fef7fe",
+                        "secondary": "#635b71",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#e9def8",
+                        "tertiary-dim": "#005f41",
+                        "on-surface": "#35313a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "0.75rem", /* As per instruction for 12px card corners but named 2xl */
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-login-pattern {
+            background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLuC6vUgWAuMHiFSyigD5SqPR4MzreyU9PkUz_jbPDwlJVc0zbs8AZpPycpZziMRhy1HheD6H-Pnwy-eTG34rut1ccQ0F59lt7WOpKKY7qWWlH9rRGA68xzfioyH40c_xD-5kzKqbuyCjF84PrQIQl0igb3MzQT8UYzuVUZtqizJNnTfaZlU9Hf5o8248n8I-Qgs-CYrdzDKo2su9Vvr688nfr2qTPvWvPGFikdURFyIyfY88fKOzH4I7bXs');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col selection:bg-primary-container selection:text-white">
+<!-- TopNavBar Suppression: Logic dictates no global nav on login screens -->
+<main class="flex-grow flex items-center justify-center p-4 sm:p-6 bg-login-pattern relative">
+<!-- Subtle Backdrop Overlay for Contrast -->
+<div class="absolute inset-0 bg-surface/40 backdrop-blur-sm"></div>
+<!-- Login Card -->
+<div class="relative w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl shadow-primary/5 p-8 sm:p-10 border border-outline-variant/30 animate-in fade-in zoom-in duration-500">
+<!-- Brand Logo -->
+<div class="flex justify-center mb-8">
+<img alt="XQuesty Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLvBLLtl9Ow3j2ddySUJG9r6zOYAfF7-z154sYadnlyjUTwNeg1L6J9tiPblhf8XTlaevFnxBsyfFff-M_fcT_IO6Pginw1Ngp7GmrQyxl2DIEneiiES6BzsbdI3t_r4exj6bitAE2ulDNsBTHx4z07hYCLLZYQY-kgZaZ0G1vJkwXuhnn_tq_H5TxlXZQk8pOZoao-v_G5nDnfdCz6I3wRKlZhAIK3Qr2QNoB18ub33OXDy2mTdxzLMzUIT"/>
+</div>
+<!-- Header -->
+<div class="text-center mb-10">
+<h1 class="text-2xl font-bold text-on-surface tracking-tight mb-2">Welcome back</h1>
+<p class="text-on-surface-variant text-sm">Log in to your account</p>
+</div>
+<form action="#" class="space-y-6" method="POST" onsubmit="return false;">
+<!-- Email Address -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-on-surface" for="email">Email address</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-on-surface placeholder:text-on-surface-variant/50" id="email" name="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="block text-sm font-medium text-on-surface" for="password">Password</label>
+<a class="text-xs font-semibold text-primary hover:text-primary-dim transition-colors" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-on-surface" id="password" name="password" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-xl" id="visibility-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary" id="remember" name="remember" type="checkbox"/>
+<label class="ml-2 block text-sm text-on-surface-variant select-none" for="remember">Remember me</label>
+</div>
+<!-- Primary Login Button -->
+<button class="w-full py-3.5 px-4 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary-dim active:scale-[0.98] transition-all shadow-md shadow-primary/20" type="submit">
+                    Log in
+                </button>
+<!-- Divider -->
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/40"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-surface-container-lowest px-4 text-on-surface-variant font-medium tracking-wider">Or continue with</span>
+</div>
+</div>
+<!-- Social Sign In -->
+<button class="w-full flex items-center justify-center gap-3 py-3 px-4 border border-outline-variant bg-surface hover:bg-surface-container transition-colors rounded-lg text-sm font-medium text-on-surface shadow-sm" type="button">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="#EA4335"></path>
+</svg>
+                    Sign in with Google
+                </button>
+</form>
+<!-- Bottom Link -->
+<div class="mt-8 pt-6 border-t border-outline-variant/30 text-center">
+<p class="text-sm text-on-surface-variant">
+                    New to XQuesty? <a class="font-bold text-primary hover:underline transition-all" href="#">Create an account</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-6 flex flex-col md:flex-row justify-between items-center gap-4 mt-auto bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-primary">XQuesty</span>
+<span class="text-label font-body text-on-surface-variant text-sm">© 2024 AI Recruiting. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-label font-body text-on-surface-variant hover:text-primary hover:underline transition-all duration-200 decoration-primary text-sm" href="#">Privacy Policy</a>
+<a class="text-label font-body text-on-surface-variant hover:text-primary hover:underline transition-all duration-200 decoration-primary text-sm" href="#">Terms of Service</a>
+<a class="text-label font-body text-on-surface-variant hover:text-primary hover:underline transition-all duration-200 decoration-primary text-sm" href="#">Cookie Policy</a>
+<a class="text-label font-body text-on-surface-variant hover:text-primary hover:underline transition-all duration-200 decoration-primary text-sm" href="#">Contact</a>
+</div>
+</footer>
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const icon = document.getElementById('visibility-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        // Add a subtle entrance animation delay for internal elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.max-w-md');
+            card.classList.add('opacity-100', 'translate-y-0');
+        });
+    </script>
+</body></html>

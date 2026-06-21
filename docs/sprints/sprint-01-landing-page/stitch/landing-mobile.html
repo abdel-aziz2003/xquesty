@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>XQuesty | AI-Powered Recruiting Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#e7e0ec",
+                        "inverse-on-surface": "#a09ba1",
+                        "surface-tint": "#7432e0",
+                        "error-container": "#f97386",
+                        "surface-variant": "#e7e0ec",
+                        "surface-container-low": "#f8f1fa",
+                        "on-error": "#fff7f7",
+                        "secondary-fixed": "#e9def8",
+                        "tertiary-dim": "#005f41",
+                        "on-surface": "#35313a",
+                        "secondary": "#635b71",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#e9def8",
+                        "tertiary-container": "#7ff3be",
+                        "primary-fixed-dim": "#7b3be7",
+                        "inverse-primary": "#a476ff",
+                        "background": "#fef7fe",
+                        "tertiary-fixed": "#7ff3be",
+                        "on-tertiary": "#e6ffef",
+                        "secondary-fixed-dim": "#dbd0e9",
+                        "primary-container": "#884bf5",
+                        "secondary-dim": "#575064",
+                        "on-primary-fixed": "#ffffff",
+                        "error": "#a8364b",
+                        "on-secondary-container": "#564e63",
+                        "primary-dim": "#681fd4",
+                        "on-background": "#35313a",
+                        "on-secondary": "#fef7ff",
+                        "inverse-surface": "#0f0d12",
+                        "surface-bright": "#fef7fe",
+                        "on-tertiary-fixed-variant": "#006545",
+                        "on-primary-container": "#ffffff",
+                        "primary-fixed": "#884bf5",
+                        "on-surface-variant": "#625d67",
+                        "surface-container": "#f3ebf5",
+                        "error-dim": "#6b0221",
+                        "on-tertiary-fixed": "#00452e",
+                        "on-primary-fixed-variant": "#ecdfff",
+                        "surface-container-high": "#ede6f0",
+                        "on-secondary-fixed": "#433c50",
+                        "surface-dim": "#dfd7e3",
+                        "outline": "#7e7983",
+                        "tertiary": "#006d4b",
+                        "on-on-tertiary-container": "#005a3d",
+                        "on-primary": "#fef7ff",
+                        "surface": "#fef7fe",
+                        "tertiary-fixed-dim": "#71e4b1",
+                        "on-error-container": "#6e0523",
+                        "primary": "#7432e0",
+                        "on-secondary-fixed-variant": "#60586d",
+                        "outline-variant": "#b6b0bb"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "12px",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom scroll hide for mobile nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .step-line::after {
+            content: '';
+            position: absolute;
+            left: 1.5rem;
+            top: 2.5rem;
+            bottom: -0.5rem;
+            width: 2px;
+            background: #b6b0bb;
+            z-index: 0;
+        }
+        .step-line:last-child::after { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-white">
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center h-16 px-6">
+<img alt="XQuesty Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLvBLLtl9Ow3j2ddySUJG9r6zOYAfF7-z154sYadnlyjUTwNeg1L6J9tiPblhf8XTlaevFnxBsyfFff-M_fcT_IO6Pginw1Ngp7GmrQyxl2DIEneiiES6BzsbdI3t_r4exj6bitAE2ulDNsBTHx4z07hYCLLZYQY-kgZaZ0G1vJkwXuhnn_tq_H5TxlXZQk8pOZoao-v_G5nDnfdCz6I3wRKlZhAIK3Qr2QNoB18ub33OXDy2mTdxzLMzUIT"/>
+<button class="p-2 rounded-full hover:bg-surface-container-highest transition-colors active:scale-95" id="mobile-menu-btn">
+<span class="material-symbols-outlined text-on-surface text-3xl">menu</span>
+</button>
+</nav>
+<!-- Mobile Menu Overlay (Hidden by default) -->
+<div class="fixed inset-0 z-[60] bg-surface translate-x-full transition-transform duration-300 ease-in-out p-6 flex flex-col" id="mobile-menu">
+<div class="flex justify-between items-center mb-12">
+<img alt="XQuesty Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLvBLLtl9Ow3j2ddySUJG9r6zOYAfF7-z154sYadnlyjUTwNeg1L6J9tiPblhf8XTlaevFnxBsyfFff-M_fcT_IO6Pginw1Ngp7GmrQyxl2DIEneiiES6BzsbdI3t_r4exj6bitAE2ulDNsBTHx4z07hYCLLZYQY-kgZaZ0G1vJkwXuhnn_tq_H5TxlXZQk8pOZoao-v_G5nDnfdCz6I3wRKlZhAIK3Qr2QNoB18ub33OXDy2mTdxzLMzUIT"/>
+<button class="p-2 rounded-full hover:bg-surface-container-highest transition-colors" id="close-menu-btn">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-8 text-2xl font-bold text-on-surface">
+<a class="hover:text-primary transition-colors" href="#features">Features</a>
+<a class="hover:text-primary transition-colors" href="#how-it-works">How it works</a>
+<a class="hover:text-primary transition-colors" href="#pricing">Pricing</a>
+<a class="hover:text-primary transition-colors" href="#faq">FAQ</a>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-bold shadow-lg shadow-primary/20">Get Started</button>
+<button class="w-full py-4 border-2 border-primary text-primary rounded-full font-bold">Log In</button>
+</div>
+</div>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="px-6 pt-12 pb-20 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h1 class="text-4xl md:text-5xl font-black tracking-tight text-primary leading-tight mb-6">
+                    Hire smarter. <br/>Get hired faster.
+                </h1>
+<p class="text-on-surface-variant text-lg mb-10 max-w-md mx-auto leading-relaxed">
+                    The modern SaaS recruiting platform connecting candidates and recruiters with precision AI matching.
+                </p>
+<div class="flex flex-col gap-4 max-w-sm mx-auto mb-16">
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-bold text-lg shadow-xl shadow-primary/30 active:scale-95 transition-transform">Get Started</button>
+<button class="w-full py-4 border-2 border-primary text-primary rounded-full font-bold text-lg active:scale-95 transition-transform">Log in</button>
+</div>
+<div class="relative max-w-sm mx-auto">
+<div class="absolute -inset-4 bg-primary/10 blur-3xl rounded-full"></div>
+<img alt="XQuesty Platform Mockup" class="relative rounded-2xl shadow-2xl border border-outline-variant/30 w-full h-auto transform rotate-1" src="https://lh3.googleusercontent.com/aida/AP1WRLtR2KXAZRrzFdIEA2sCIptXV3suSCIoPkNaRC_sk0i3SOVf3Aj1PRZ24YAq_AkY15XMXQAd05cPybgh-jBP9cPP2LwAa-QOvINJU6Rr4ibaSPN78Ek6rbDgsbfiP164LCvqkz7YbzlMalmwatBHeJpywf4cfErOEuRiNcSSnnSbSSVNZiSS9H7qfjuqThAQRedlUQn7-a0bYUGaVejnQ4Rw2bCAPSlxBIu0aFaXuCxMf7JZ3GmM2JmV4h0"/>
+</div>
+</div>
+</section>
+<!-- Problem/Solution -->
+<section class="bg-surface-container-low px-6 py-20 space-y-12">
+<div class="bg-white p-8 rounded-2xl border border-outline-variant/30 shadow-sm">
+<h2 class="text-2xl font-bold mb-6 text-on-surface">The Hiring Mess</h2>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-1">close</span>
+<p class="text-on-surface-variant">Endless manual resume screening taking up hours of your time.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-1">close</span>
+<p class="text-on-surface-variant">Mismatched skillsets leading to ghosting and high turnover.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-1">close</span>
+<p class="text-on-surface-variant">Fragmented communication across multiple legacy tools.</p>
+</li>
+</ul>
+</div>
+<div class="bg-primary p-8 rounded-2xl shadow-xl shadow-primary/20">
+<h2 class="text-2xl font-bold mb-6 text-on-primary">How AI fixes the hunt</h2>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-container mt-1">check_circle</span>
+<p class="text-white">Instant AI-driven matching based on actual potential, not just keywords.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-container mt-1">check_circle</span>
+<p class="text-white">Smart parsing that extracts true experience and soft skills effortlessly.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-container mt-1">check_circle</span>
+<p class="text-white">Unified dashboard for candidates and recruiters to stay in sync.</p>
+</li>
+</ul>
+</div>
+</section>
+<!-- Features -->
+<section class="px-6 py-20" id="features">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-black text-on-surface mb-4">Powerful Features</h2>
+<p class="text-on-surface-variant">Everything you need to streamline your talent acquisition.</p>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Card 1 -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30 hover:border-primary/50 transition-colors">
+<div class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">psychology</span>
+</div>
+<h3 class="font-bold text-xl mb-2">AI Matching</h3>
+<p class="text-on-surface-variant text-sm">Proprietary algorithms that find the best cultural and technical fit automatically.</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30">
+<div class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">description</span>
+</div>
+<h3 class="font-bold text-xl mb-2">Smart CV Parsing</h3>
+<p class="text-on-surface-variant text-sm">Upload any document format and get structured, searchable data in seconds.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30">
+<div class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">search</span>
+</div>
+<h3 class="font-bold text-xl mb-2">Talent Search</h3>
+<p class="text-on-surface-variant text-sm">Advanced filters to drill down into a global pool of verified candidates.</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30">
+<div class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">calendar_month</span>
+</div>
+<h3 class="font-bold text-xl mb-2">Interview Management</h3>
+<p class="text-on-surface-variant text-sm">Automated scheduling and feedback loops for a seamless hiring experience.</p>
+</div>
+<!-- Card 5 -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30">
+<div class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">notifications_active</span>
+</div>
+<h3 class="font-bold text-xl mb-2">Real-time Notifications</h3>
+<p class="text-on-surface-variant text-sm">Stay updated with instant alerts on application status and match alerts.</p>
+</div>
+<!-- Card 6 -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30">
+<div class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">shield_person</span>
+</div>
+<h3 class="font-bold text-xl mb-2">Secure &amp; Private</h3>
+<p class="text-on-surface-variant text-sm">Enterprise-grade encryption and GDPR compliance for all user data.</p>
+</div>
+</div>
+</section>
+<!-- How it Works -->
+<section class="bg-surface px-6 py-20" id="how-it-works">
+<h2 class="text-3xl font-black text-center mb-16 text-on-surface">The XQuesty Journey</h2>
+<div class="max-w-xs mx-auto space-y-12">
+<div class="relative flex gap-6 step-line">
+<div class="relative z-10 w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-lg shrink-0">01</div>
+<div>
+<h3 class="font-bold text-xl mb-1">Create Profile</h3>
+<p class="text-on-surface-variant text-sm">Sign up and let our AI build your smart profile from your existing data.</p>
+</div>
+</div>
+<div class="relative flex gap-6 step-line">
+<div class="relative z-10 w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-lg shrink-0">02</div>
+<div>
+<h3 class="font-bold text-xl mb-1">Post Job</h3>
+<p class="text-on-surface-variant text-sm">Describe your ideal candidate in natural language. No complex forms needed.</p>
+</div>
+</div>
+<div class="relative flex gap-6 step-line">
+<div class="relative z-10 w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-lg shrink-0">03</div>
+<div>
+<h3 class="font-bold text-xl mb-1">AI Match</h3>
+<p class="text-on-surface-variant text-sm">Review your top matches with deep insights into why they fit your role.</p>
+</div>
+</div>
+<div class="relative flex gap-6">
+<div class="relative z-10 w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-lg shrink-0">04</div>
+<div>
+<h3 class="font-bold text-xl mb-1">Hire</h3>
+<p class="text-on-surface-variant text-sm">Connect directly, interview, and close the deal with confidence.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefits -->
+<section class="px-6 py-20 space-y-16">
+<div class="text-center">
+<h2 class="text-3xl font-black text-on-surface mb-8">Value For Everyone</h2>
+</div>
+<div class="space-y-8">
+<div class="bg-surface-container rounded-2xl p-8 border border-outline-variant/30">
+<div class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold uppercase tracking-wider mb-4">For Candidates</div>
+<h3 class="text-2xl font-bold mb-4">Land your dream job.</h3>
+<p class="text-on-surface-variant mb-6">Stop screaming into the void. XQuesty puts you directly in front of the right recruiters where your skills actually matter.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Personalized job matches</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Real-time application tracking</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> AI profile optimization tips</li>
+</ul>
+</div>
+<div class="bg-surface-container rounded-2xl p-8 border border-outline-variant/30">
+<div class="inline-block px-4 py-1 bg-tertiary/10 text-tertiary rounded-full text-xs font-bold uppercase tracking-wider mb-4">For Recruiters</div>
+<h3 class="text-2xl font-bold mb-4">Hire at light speed.</h3>
+<p class="text-on-surface-variant mb-6">Reduce your time-to-hire by 60%. Focus on interviewing the best, while XQuesty handles the heavy lifting of sourcing.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-sm">check</span> 98% matching accuracy</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-sm">check</span> Bulk CV parsing &amp; indexing</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-sm">check</span> Collaborative hiring tools</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- AI Matching Section -->
+<section class="bg-inverse-surface text-surface py-24 px-6 overflow-hidden">
+<div class="max-w-md mx-auto text-center mb-12">
+<h2 class="text-3xl font-black mb-6">The "Perfect Match" Engine</h2>
+<p class="text-outline-variant">Our neural matching engine analyzes over 500 parameters including skills, career path, soft skills, and cultural preferences.</p>
+</div>
+<div class="relative max-w-sm mx-auto">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-tertiary/20 rounded-full blur-3xl"></div>
+<div class="bg-white/5 border border-white/10 backdrop-blur-md p-4 rounded-2xl mb-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-medium text-outline-variant uppercase">Analyzing Candidate #283</span>
+<span class="text-tertiary text-xs font-bold">96% Accuracy</span>
+</div>
+<div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[96%] transition-all duration-1000 ease-out"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/5 border border-white/10 backdrop-blur-md p-4 rounded-xl text-center">
+<div class="text-2xl font-black text-primary mb-1">0.4s</div>
+<div class="text-[10px] text-outline-variant uppercase">Match Time</div>
+</div>
+<div class="bg-white/5 border border-white/10 backdrop-blur-md p-4 rounded-xl text-center">
+<div class="text-2xl font-black text-tertiary mb-1">500+</div>
+<div class="text-[10px] text-outline-variant uppercase">Data Points</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing -->
+<section class="px-6 py-20" id="pricing">
+<h2 class="text-3xl font-black text-center mb-12 text-on-surface">Simple Pricing</h2>
+<div class="space-y-8 max-w-sm mx-auto">
+<!-- Free -->
+<div class="bg-white p-8 rounded-2xl border border-outline-variant/30 flex flex-col items-center">
+<h3 class="text-xl font-bold mb-2">Free</h3>
+<div class="flex items-baseline mb-6">
+<span class="text-4xl font-black">$0</span>
+<span class="text-on-surface-variant ml-1">/mo</span>
+</div>
+<ul class="w-full space-y-4 mb-8">
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> 3 Active job posts</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> 10 AI matches per month</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> Standard support</li>
+</ul>
+<button class="w-full py-4 border-2 border-primary text-primary rounded-full font-bold">Get Started</button>
+</div>
+<!-- Pro -->
+<div class="bg-white p-8 rounded-2xl border-4 border-primary shadow-2xl shadow-primary/20 relative flex flex-col items-center">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Most Popular</div>
+<h3 class="text-xl font-bold mb-2">Pro</h3>
+<div class="flex items-baseline mb-6">
+<span class="text-4xl font-black">$99</span>
+<span class="text-on-surface-variant ml-1">/mo</span>
+</div>
+<ul class="w-full space-y-4 mb-8">
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> Unlimited job posts</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> Unlimited AI matches</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> Priority AI processing</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> Team collaboration tools</li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-bold shadow-lg shadow-primary/30">Get Started</button>
+</div>
+<!-- Enterprise -->
+<div class="bg-white p-8 rounded-2xl border border-outline-variant/30 flex flex-col items-center">
+<h3 class="text-xl font-bold mb-2">Enterprise</h3>
+<div class="flex items-baseline mb-6">
+<span class="text-4xl font-black">Custom</span>
+</div>
+<ul class="w-full space-y-4 mb-8">
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> Custom API integration</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> Dedicated account manager</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-primary text-lg">check</span> SSO &amp; Advanced security</li>
+</ul>
+<button class="w-full py-4 border-2 border-primary text-primary rounded-full font-bold">Contact Sales</button>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="px-6 py-20 bg-surface-container-low" id="faq">
+<h2 class="text-3xl font-black text-center mb-12 text-on-surface">Frequently Asked Questions</h2>
+<div class="space-y-4 max-w-sm mx-auto">
+<div class="bg-white rounded-xl border border-outline-variant/30 overflow-hidden">
+<button class="w-full p-5 text-left flex justify-between items-center group" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<span class="font-bold">How accurate is the AI matching?</span>
+<span class="material-symbols-outlined arrow transition-transform">expand_more</span>
+</button>
+<div class="p-5 pt-0 text-sm text-on-surface-variant hidden">
+                        Our AI maintains a 98% satisfaction rating from over 5,000 recruiters. It uses multi-dimensional analysis that goes beyond keyword matching to understand context and potential.
+                    </div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant/30 overflow-hidden">
+<button class="w-full p-5 text-left flex justify-between items-center" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<span class="font-bold">Is my data safe and private?</span>
+<span class="material-symbols-outlined arrow transition-transform">expand_more</span>
+</button>
+<div class="p-5 pt-0 text-sm text-on-surface-variant hidden">
+                        Absolutely. We are fully GDPR and CCPA compliant. All your personal and professional data is encrypted in transit and at rest.
+                    </div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant/30 overflow-hidden">
+<button class="w-full p-5 text-left flex justify-between items-center" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<span class="font-bold">Can I use XQuesty for free?</span>
+<span class="material-symbols-outlined arrow transition-transform">expand_more</span>
+</button>
+<div class="p-5 pt-0 text-sm text-on-surface-variant hidden">
+                        Yes, our Free plan is perfect for small businesses and individual recruiters looking to fill 1-2 roles. No credit card required.
+                    </div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="px-6 py-24 text-center">
+<div class="bg-primary p-10 rounded-3xl shadow-2xl shadow-primary/40 text-on-primary">
+<h2 class="text-3xl font-black mb-6">Ready to start hiring smarter?</h2>
+<p class="mb-10 text-primary-fixed-variant/90 font-medium">Join 2,000+ companies already optimizing their talent acquisition with XQuesty AI.</p>
+<div class="flex flex-col gap-4">
+<button class="w-full py-4 bg-white text-primary rounded-full font-bold text-lg active:scale-95 transition-transform">Get Started Now</button>
+<button class="w-full py-4 border-2 border-white/30 text-white rounded-full font-bold text-lg active:scale-95 transition-transform">Request Demo</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low py-16 px-6 border-t border-outline-variant/30">
+<div class="flex flex-col gap-12">
+<div class="space-y-4">
+<img alt="XQuesty Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLvBLLtl9Ow3j2ddySUJG9r6zOYAfF7-z154sYadnlyjUTwNeg1L6J9tiPblhf8XTlaevFnxBsyfFff-M_fcT_IO6Pginw1Ngp7GmrQyxl2DIEneiiES6BzsbdI3t_r4exj6bitAE2ulDNsBTHx4z07hYCLLZYQY-kgZaZ0G1vJkwXuhnn_tq_H5TxlXZQk8pOZoao-v_G5nDnfdCz6I3wRKlZhAIK3Qr2QNoB18ub33OXDy2mTdxzLMzUIT"/>
+<p class="text-sm text-on-surface-variant max-w-xs">XQuesty is the world's most advanced AI-powered recruiting SaaS, dedicated to building the future of talent connections.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface">Company</h4>
+<nav class="flex flex-col gap-2 text-sm text-on-surface-variant">
+<a class="hover:text-primary" href="#">About Us</a>
+<a class="hover:text-primary" href="#">Careers</a>
+<a class="hover:text-primary" href="#">Blog</a>
+<a class="hover:text-primary" href="#">Press</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface">Legal</h4>
+<nav class="flex flex-col gap-2 text-sm text-on-surface-variant">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Cookie Policy</a>
+<a class="hover:text-primary" href="#">GDPR</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface">Contact</h4>
+<nav class="flex flex-col gap-2 text-sm text-on-surface-variant">
+<a class="hover:text-primary" href="#">Support</a>
+<a class="hover:text-primary" href="#">Sales</a>
+<a class="hover:text-primary" href="#">Partners</a>
+</nav>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/30 flex flex-col gap-6">
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:bg-primary-container/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:bg-primary-container/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">mail</span>
+</a>
+</div>
+<p class="text-xs text-outline font-medium">© 2024 XQuesty AI. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Simple menu toggle logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = mobileMenu.querySelectorAll('a');
+
+        const toggleMenu = () => {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        };
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Interaction scale effect for all buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

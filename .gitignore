@@ -1,0 +1,40 @@
+# ============================================================
+# XQuesty — Git ignore rules
+# Keeps secrets, build junk, and editor files OUT of version control.
+# ============================================================
+
+# --- Secrets (NEVER commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# --- Node / Frontend ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+
+# --- Runtime uploads (user-generated CVs/avatars; not source) ---
+# Keep the folder structure (.gitkeep) but never commit uploaded files.
+/backend/uploads/avatars/*
+!/backend/uploads/avatars/.gitkeep
+/backend/uploads/cvs/*
+!/backend/uploads/cvs/.gitkeep

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Female candidate avatar">
+  <defs>
+    <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fce7f3"/>
+      <stop offset="1" stop-color="#fbcfe8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="64" fill="url(#gf)"/>
+  <path d="M38 56c0-20 12-32 26-32s26 12 26 32c0 6-4 10-4 10l-6-14a40 40 0 0 1-32 0l-6 14s-4-4-4-10z" fill="#9d174d"/>
+  <circle cx="64" cy="52" r="20" fill="#db2777"/>
+  <path d="M28 114a36 36 0 0 1 72 0z" fill="#db2777"/>
+</svg>

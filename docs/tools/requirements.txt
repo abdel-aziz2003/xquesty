@@ -1,0 +1,11 @@
+# ============================================================
+# XQuesty — Documentation tooling dependencies
+# Install into the backend venv:
+#   backend\.venv\Scripts\python.exe -m pip install -r docs/tools/requirements.txt
+#   backend\.venv\Scripts\python.exe -m playwright install chromium
+# ============================================================
+
+markdown>=3.10        # Markdown -> HTML (build_pdf.py)
+xhtml2pdf>=0.2.17     # HTML -> PDF (build_pdf.py); pulls in Pillow + reportlab
+Pillow>=10            # Terminal-style screenshot rendering (capture_screenshots.py)
+playwright>=1.60      # Headless Chromium for browser screenshots (capture_screenshots.py)
