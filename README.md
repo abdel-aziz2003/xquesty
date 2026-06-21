@@ -104,30 +104,6 @@ Start at [`docs/README.md`](docs/README.md). Each sprint has its own folder
 under `docs/sprints/` containing architecture, implementation plan, report,
 screenshots, and a generated PDF.
 
-## Sprint Roadmap (all complete ✅)
-
-| # | Sprint | # | Sprint |
-|---|--------|---|--------|
-| 0 | Architecture & setup | 9 | AI Matching Engine |
-| 1 | Landing page | 10 | Public Job Links |
-| 2 | Authentication | 11 | Recruiter Dashboard (live stats) |
-| 3 | Candidate Module | 12 | Candidate Dashboard (live stats) |
-| 4 | Recruiter Module | 13 | Interview Management |
-| 5 | Company Module | 14 | Notifications |
-| 6 | Job Offers | 15 | Admin Panel |
-| 7 | Applications | 16 | Testing, Optimization & Deployment |
-| 8 | CV Upload & Parsing | | |
-
-Each sprint folder under `docs/sprints/` has README, architecture, folder
-structure, implementation plan, MVC mapping, Stitch design, report, screenshots,
-and a generated PDF (`sprint-XX-*.pdf`).
-
-## Admin
-
-Admins can't self-register. Seed one:
-```
-backend\.venv\Scripts\python.exe backend\seed_admin.py     # admin@xquesty.com / Admin!2345
-```
 
 ## Verify everything
 ```
